@@ -1,0 +1,29 @@
+<html>
+    <head>
+        <script>
+             async function calculate(operation){
+                const a=document.getElementById("num1").value 
+                const b=document.getElementById("num2").value 
+                if(isNaN(a)||isNaN(b)){
+                     document.getElementById("result").innerHTML="Enter valid numbers";
+                     return;
+                }
+
+                const res=await fetch(`http://localhost:3002/${operation}/${a}/${b}`);
+                const json=await res.json()
+                document.getElementById("result").innerHTML=json.ans;
+             }
+        </script>
+    </head>
+    <body>
+        <input type="text" id="num1" placeholder="Enter first number">
+        <input type="text" id="num2" placeholder="Enter second number">
+
+        <button onclick="calculate('sum')">Add</button>
+        <button onclick="calculate('sub')">Sub</button>
+        <button onclick="calculate('mul')">Mul</button>
+        <button onclick="calculate('div')">Div</button>
+
+        <div id="result"></div>
+    </body>
+</html>
